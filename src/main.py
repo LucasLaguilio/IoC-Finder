@@ -1,6 +1,6 @@
-import sys
-from checkers.fetchers import fetchAbuseIpDB
-
+from engine import userChoice
 
 def main(): 
-    fetchAbuseIpDB()
+    userChoice()
+    
+
