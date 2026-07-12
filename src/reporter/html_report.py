@@ -1,11 +1,22 @@
 import os
 
+
 userOS = os.name
 
+pathWindows = r"src\reporter\reports"
+pathPosix = "src/reporter/reports/"
+
 if (userOS == "nt"):
-    file = open(r"src\reporter\reports\report.html", "w")
+    if not os.path.exists(pathWindows):
+        os.makedirs(pathWindows, exist_ok=True)
+        print(f"Reports folder created at: {pathWindows}")
+    file = open(rf"{pathWindows}\report.html", "w")
 else: 
+    if not os.path.exists(pathPosix):
+        os.makedirs(pathPosix, exist_ok=True)
+        print(f"Reports folder created at: {pathPosix}")
     file = open("src/reporter/reports/report.html", "w")
+
 
 
 file.write(""" <style> table {margin: 0 auto;width: 60%; border-collapse: collapse; }</style>
