@@ -1,21 +1,16 @@
 import os
 
 
-userOS = os.name
 
-pathWindows = r"src\reporter\reports"
-pathPosix = "src/reporter/reports/"
 
-if (userOS == "nt"):
-    if not os.path.exists(pathWindows):
-        os.makedirs(pathWindows, exist_ok=True)
-        print(f"Reports folder created at: {pathWindows}")
-    file = open(rf"{pathWindows}\report.html", "w")
-else: 
-    if not os.path.exists(pathPosix):
-        os.makedirs(pathPosix, exist_ok=True)
-        print(f"Reports folder created at: {pathPosix}")
-    file = open("src/reporter/reports/report.html", "w")
+path = "src/reporter/reports/"
+
+
+if not os.path.exists(path):
+        os.makedirs(path, exist_ok=True)
+        print(f"Reports folder created at: {path}")
+
+file = open("src/reporter/reports/report.html", "w")
 
 
 
