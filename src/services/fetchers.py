@@ -40,7 +40,7 @@ def fetchAbuseIpDB(ioc_target: str):
     response = requests.get("https://api.abuseipdb.com/api/v2/check", headers=headers, params=params)
     json = response.json()
     data = json.get("data", {})
-    
+
 
 
     print("=" * 50)
@@ -50,17 +50,20 @@ def fetchAbuseIpDB(ioc_target: str):
     print(f"Confidence:   {data.get('abuseConfidenceScore')}%")
     print(f"Total Reports in the last 30 days: {data.get('totalReports')}")
     print("=" * 50)
+    # for key, value in data.items():
+    #           generate_report(key,value)
 
     reports = data.get("reports", [])
     if reports:
         print("\nRecent Reports Log:")
         for report in reports[:10]:
-                print("-" * 50)
-                print(f"- [{report.get('reportedAt')}] Reporter Country: {report.get('reporterCountryName')}")
-                comment = report.get('comment', '').split('\n')[0]
-                print(f"  Comment: {comment[:200]}...")
-                category = report.get('categories')
-                print("  Categories:", checkCategory(category=category))
+            
+            print("-" * 50)
+            print(f"- [{report.get('reportedAt')}] Reporter Country: {report.get('reporterCountryName')}")
+            comment = report.get('comment', '').split('\n')[0]
+            print(f"  Comment: {comment[:200]}...")
+            category = report.get('categories')
+            print("  Categories:", checkCategory(category=category))
     else:
         print("\nNo detailed reports found.")
 
