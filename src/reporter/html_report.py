@@ -57,7 +57,8 @@ def generate_report(ip: str, data: dict):
         "score": data.get("abuseConfidenceScore", 0),
         "score_class": _score_class(data.get("abuseConfidenceScore", 0)),
         "summary": summary,
-        "report_lines": report_lines
+        "report_lines": report_lines,
+        "test": "test"
     })
 
 
