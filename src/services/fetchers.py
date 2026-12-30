@@ -4,8 +4,7 @@ from time import sleep
 import requests
 import ipaddress
 from dotenv import load_dotenv
-from reporter.html_report import generate_report
-
+from reporter.html_report import generate_report, render_report
 
 _ = load_dotenv()
 
@@ -38,8 +37,8 @@ def fetchAbuseIpDB(ioc_target: str):
         'Key': abuseDB_Key
     }
     response = requests.get("https://api.abuseipdb.com/api/v2/check", headers=headers, params=params)
-    json = response.json()
-    data = json.get("data", {})
+    json:dict = response.json()
+    data:dict = json.get("data", {})
 
 
 
@@ -50,24 +49,31 @@ def fetchAbuseIpDB(ioc_target: str):
     print(f"Confidence:   {data.get('abuseConfidenceScore')}%")
     print(f"Total Reports in the last 30 days: {data.get('totalReports')}")
     print("=" * 50)
-    # for key, value in data.items():
-    #           generate_report(key,value)
-
-    reports = data.get("reports", [])
-    if reports:
-        print("\nRecent Reports Log:")
-        for report in reports[:10]:
-            
-            print("-" * 50)
-            print(f"- [{report.get('reportedAt')}] Reporter Country: {report.get('reporterCountryName')}")
-            comment = report.get('comment', '').split('\n')[0]
-            print(f"  Comment: {comment[:200]}...")
-            category = report.get('categories')
-            print("  Categories:", checkCategory(category=category))
-    else:
-        print("\nNo detailed reports found.")
-
-
+    
+    generate_report(ioc_target, data)  
+    render_report()
+    # for key,value in data.items():
+    #             if key == "reports": 
+    #                 pass
+    #             else: 
+    #                 generate_report(key,value)  
+                    
+    # reports = data.get("reports", [])
+    # if reports:
+    #     for report in reports[:5]:
+    #         line = (
+    #         f"Date: [{report.get('reportedAt', '?')}] "
+    #         f"Reporter Country: {report.get('reporterCountryName', '?')}\n"
+    #         f"\nComment: {report.get('comment', '')
+    #         [:200]}\n"
+    #         f"Categories: {checkCategory(category=report.get('categories'))}"
+    #          ) 
+            # generate_report("reports", value=line)
+    # else:
+    #     print("No detailed reports found.")
+    
+   
+                
 
 def fetchVirusTotalFiles(filename:str, filepath:str) :
         global analysis_id
